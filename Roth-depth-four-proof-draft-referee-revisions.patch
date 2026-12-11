@@ -1,0 +1,240 @@
+--- a/Roth-depth-four-proof-draft.tex
++++ b/Roth-depth-four-proof-draft.tex
+@@ -23,7 +23,7 @@
+ \raggedbottom
+ \begin{document}
+ \begin{center}
+-{\footnotesize\scshape Private research draft \enspace$\cdot$\enspace 11 December 2026}\\[.8em]
++{\footnotesize\scshape Revised private draft \enspace$\cdot$\enspace 11 December 2026}\\[.8em]
+ {\LARGE\bfseries A depth-four tower certificate\\[.16em] for the Behrend lower bound}
+ \end{center}
+ \begin{abstract}
+@@ -142,7 +142,7 @@
+ They are invariant under common positive rescaling of \(b\) and \(F\). The slice profile used for counting is always that of the untrimmed body.
+ 
+ \paragraph{Starting floors.}
+-Let \(E\subset[0,1)^2\) have coordinates \((u,w)\). At \(0\le w<1/4\) take \(u\bmod(1/2)<\min(1/4,w+1/8)\); at \(1/4\le w<3/4\) take \(\max(0,w-3/8)\le u<1/2\). This is \(E(3/8)\) of \cite[Definition 4.1]{ER}. Its slice lengths are respectively \(2\min(1/4,w+1/8)\) and \(1/2-\max(0,w-3/8)\). Thus \(\vol(E)=37/128\) and the infimum of its slice lengths over the admitted levels is \(1/8\). It has positive-wrap exclusion and admits inner approximations with bounded potentials by \cite[Lemmas 4.2 and 6.3]{ER}. Use
++Let \(E\subset[0,1)^2\) have coordinates \((u,w)\). At \(0\le w<1/4\) take \(u\bmod(1/2)<\min(1/4,w+1/8)\); at \(1/4\le w<3/4\) take \(\max(0,w-3/8)\le u<1/2\). This is \(E(3/8)\) of \cite[Definition 4.1]{ER}. Its slice lengths are respectively \(2\min(1/4,w+1/8)\) and \(1/2-\max(0,w-3/8)\). Thus \(\vol(E)=37/128\) and the infimum of its slice lengths over the admitted levels is \(1/8\). The block property in \cite[Lemma~4.2]{ER} gives positive-wrap exclusion. Deleting the doubled rows \(1/4-e\le w<1/4\) costs at most \(e/2\) in area and gives a bounded potential by \cite[Lemma~6.3(b)]{ER}. Use
+ \[
+  T_j=[0,1/2)^{j-2}\times E \quad(2\le j\le5),\qquad
+  F_j=[0,1/2)^j \quad(1\le j\le5).
+@@ -178,7 +178,8 @@
+ \cite[Proposition~6.2 and Remark~6.7]{ER} at fixed dimension.
+ 
+ \begin{proposition}\label{prop:potential}
+-Use an affine low cut \(U(v)=b_0+\kappa v\), high cut
++Write \(\kappa=s\) for the cut slope in Section~\ref{sec:construction}.
++Use the low cut \(U(v)=b_0+\kappa v\) and the high cut
+ \(C(w)=U(w-\tfrac12)\), with \(\kappa>0\), \(0<b_0\le \tfrac14\) and
+ \(U(\tfrac14)\le\tfrac12\). Let \(B\subset[0,1)^{D-1}\) have last
+ coordinate \(t<3/4\) and satisfy the positive-wrap exclusion: no
+@@ -237,8 +238,9 @@
+ gives \(v\ge0\). For \(\nu>0\) one has
+ \(\theta=a-\kappa/8+v/\nu\). Hence, up to a positive constant,
+ \(\Psi=q(v,\max(\nu,0))\), where \(q(v,s)=s e^{-k_2 v/s}\) for \(s>0\)
+-and \(q(v,0)=0\) for \(v\ge0\). This extension of the perspective of an
+-exponential is convex and nondecreasing in \(s\). For \(a=0\) take
++and \(q(v,0)=0\) for \(v\ge0\). For \(s>0\) this is the perspective of a convex exponential.
++The bound \(0\le q(v,s)\le s\) gives continuity at \(s=0\), so convexity extends to the boundary.
++Since \(\partial_s q=(1+k_2v/s)e^{-k_2v/s}>0\) for \(s>0\), composition with \(\max(\nu,0)\) in the second argument preserves convexity. For \(a=0\) take
+ \(v=\sigma\) and obtain the same conclusion. In particular
+ \(\theta\ge a-\kappa/8\) whenever \(\nu>0\), and \(\Psi\) is bounded on
+ the chart.
+@@ -262,8 +264,8 @@
+ If both endpoints are high, their levels and the middle level occupy one
+ half-open half interval, so the midpoint in \(w\) is ordinary. Apply the
+ old potential on \((u,t)\) and add the second difference of \(2w^2\).
+-If one endpoint belongs to the chart, its offset \(E\) alone exceeds
+-\(2h(y)+D\).
++If at least one endpoint belongs to the chart, its offset \(E\) alone exceeds
++\(2h(y)+D\), and the other endpoint has nonnegative potential.
+ 
+ \smallskip\noindent\emph{Chart middle and two high endpoints.}
+ The levels obey \(w_x+w_z=2\omega_y+1\), since the high sum lies in
+@@ -288,10 +290,16 @@
+ 
+ \smallskip\noindent\emph{Chart middle, ordinary low endpoint \(x\), high endpoint \(z\).}
+ The level equation gives \(w_z=2\omega_y-\omega_x\): a negative
+-representative would have \(w_z>3/4\). Since \(w_z\ge1/4+\gamma\), one has
+-\(\omega_y-\omega_x\ge\gamma/2\) and \(\omega_y>1/8\). Thus \(\Psi(y)=0\)
+-and \(C_1(e^{-k_1\omega_x}-2e^{-k_1\omega_y})\ge C_1e^{-k_1/4}\).
+-This dominates \(E+2R_0+D\).
++representative would have \(w_z>3/4\). Since \(w_z\ge1/4+\gamma\) and
++\(\omega_y<1/4\), we have \(\omega_y-\omega_x=w_z-\omega_y>\gamma\),
++and hence \(\omega_x<1/4-\gamma\). Also \(2\omega_y=w_z+\omega_x>1/4\), so \(\Psi(y)=0\).
++Using \(e^{k_1\gamma}=9\), we obtain
++\[
++ e^{-k_1\omega_x}-2e^{-k_1\omega_y}
++ =e^{-k_1\omega_y}\bigl(e^{k_1(\omega_y-\omega_x)}-2\bigr)
++ > 7e^{-k_1/4}.
++\]
++Multiplication by \(C_1\) therefore covers \(E+2R_0+D\).
+ 
+ \smallskip\noindent\emph{Chart middle, notch endpoint \(x\), high endpoint \(z\).}
+ Here \(w_z=1/2+2\omega_y-\omega_x\). Also
+@@ -303,14 +311,15 @@
+  \theta_y\ge m_x+\frac{\omega_y}{\nu_y}
+              [\,\kappa+8(m_x-a)\,]\ge m_x ,
+ \]
+-using \(m_x>\theta_x\ge a-\kappa/8\). Therefore
+-\(\Psi(y)\le e^{-k_2m_x}\), also when \(\nu_y\le0\). The notch trim gives
++using \(m_x>\theta_x\ge a-\kappa/8\). For \(0<\nu_y\le1\) this gives
++\(\Psi(y)=\nu_y e^{-k_2\theta_y}\le e^{-k_2m_x}\); for \(\nu_y\le0\) we have \(\Psi(y)=0\). The notch trim gives
+ \[
+  \Psi(x)-2\Psi(y)
+  \ge e^{-k_2\theta_x}(\delta-2e^{-k_2\delta})
+  =\tfrac{\delta}{2}e^{-k_2\theta_x}.
+ \]
+-Since \(\theta_x<m_x<1\), the term with coefficient \(B_2\) dominates
++Since \(b_0\le1/4\), \(\sigma_x<1/4\), and \(\kappa\omega_x\ge0\),
++we have \(\theta_x<m_x=(b_0+\sigma_x-\kappa\omega_x)/2<1/4\). The term with coefficient \(B_2\) dominates
+ \(E+2C_1+2R_0+D\). This proves \eqref{eq:potential}. Omitting the notch
+ just omits this last case.
+ 
+@@ -371,7 +380,7 @@
+ unclipped moving integration boundary passes an input knot, including
+ the clipping point \(0\) and the switch at \(1/4\). In a low row the two
+ unclipped boundaries differ by \(1/4=8\,000h\), so the same
+-subdivision works for both. Every row value on a resulting subinterval
++subdivision works for both. In grid units, let \(u,v\) be the incoming and outgoing values of the raw boundary on a cell. When \(u<0<v\), the lower loop index in \texttt{cellMin} is \(\max(0,\lfloor u\rfloor+1)=0\) by Lean's \texttt{Int.toNat}. Its exclusive upper index \(\lceil v\rceil\) is positive, so the loop tests the interior crossing at zero. Every row value on a resulting subinterval
+ is quadratic or affine in the output variable. The target there is
+ affine. If a quadratic slack has endpoint and midpoint values
+ \(\ell,r\) and \(m\), respectively, its value at local coordinate
+@@ -383,6 +392,8 @@
+ \(0<-B<2A\), at \(v=-B/(2A)\). The main test takes this minimum on
+ every subinterval against the strengthened target
+ \((1+1.11\cdot10^{-9})\eta_* b_*\). All minima are positive.
++For scale, at the left endpoint of zero-based cell \(18\,795\) the relative slack
++\(P_0(b_*,F)/(\eta_* b_*)-1\) is approximately \(1.19724\cdot10^{-9}\).
+ 
+ \emph{Side lifts.}
+ Start with \(\underline S_0=b_*\). At side step \(i\) use
+@@ -403,24 +414,26 @@
+ \emph{Terminal notch.}
+ Use the \emph{third} minorant as the input density for the additional
+ copy. The upper boundary can be written
+-\(g_a(w)=s w+B_0+R/(1+8w)\), with \(R=1/2\) for this cut.
++\(g_a(\omega)=s\omega+B_0+R/(1+8\omega)\), where
++\(B_0=2a-b_0-s/4\) and \(R=2(b_0+s/8-a)\).
++For the terminal cut \(a=b_0+s/8-1/4>0\), so \(R=1/2\).
+ Its tangent \(\ell_m\) at the midpoint \(m\) of any panel is an
+ inward boundary, as follows from the exact remainder
+ \[
+- g_a(w)-\ell_m(w)
+- =\frac{64R(w-m)^2}{(1+8w)(1+8m)^2}.
++ g_a(\omega)-\ell_m(\omega)
++ =\frac{64R(\omega-m)^2}{(1+8\omega)(1+8m)^2}.
+ \]
+ Convexity and the endpoint values \(g_a(0)=b_0\), \(g_a(1/8)=a\) also give \(g_a<1/4\) on this interval for the terminal cut. Extend the primitive by zero below its lower endpoint. The Lean checker uses \(8\,192\) equal panels on \([0,1/8]\).
+-Integrate the difference of the primitives at \(\ell_m(w)\) and at
+-the piecewise-affine lower edge \(\phi(w)=\max(0,U(w)-1/4)\),
++Integrate the difference of the primitives at \(\ell_m(\omega)\) and at
++the piecewise-affine lower edge \(\phi(\omega)=\max(0,U(\omega)-1/4)\),
+ splitting at the kink of \(\phi\). This requires only a second primitive
+-of \(\underline S_3\), piecewise cubic with rational coefficients.
++of \(\underline S_3\), piecewise cubic with rational coefficients. Its derivative is the continuous first primitive, including at the endpoints under constant continuation of the first primitive. The change of variables thus works for tangents of either slope; a horizontal tangent uses the constant integrand directly.
+ On a panel its signed integral is bounded above by the true
+ nonnegative mass there, even when the tangent falls below the lower
+ edge. Taking the maximum of the panel result and zero and rounding
+ down to a multiple of \(10^{-6}\) in the raw integer-profile
+ units preserves the lower bound. The sum of these bounds plus the
+-ordinary part strictly exceeds the strengthened side target.
++ordinary part strictly exceeds the strengthened side target. The certified relative margin \(2.9438\cdot10^{-8}\) is conservative; the 8,192-panel tangent calculation gives approximately \(3.8136\cdot10^{-8}\).
+ \end{proof}
+ 
+ \paragraph{Construction of the witness.}
+@@ -437,10 +450,10 @@
+ 80 fine cells to a coarse cell. With \(\epsilon=1/500000000\),
+ set \(\eta_*=\eta+\epsilon\) and \(b_*=b-(13/10)\epsilon g\),
+ before a common scaling by \(4\cdot10^{11}\) that clears denominators.
+-Indeed,
++In the original units \(P_0(b,F)\ge\eta b\). Expanding by linearity and using \(\eta g-Lg\ge1.01b\) gives
+ \[
+  P_0(b_*,F)-\eta_* b_*
+- \ge .313\epsilon b+(13/10)\epsilon^2 g .
++ \ge 0.313\epsilon b+(13/10)\epsilon^2 g .
+ \]
+ Thus a direction with a positive residual increases the admissible
+ growth. Positivity permits the side comparison to survive the
+@@ -458,10 +471,7 @@
+ tangent bound and the real logarithm/square-root interval for
+ \(C(\eta_*)\) are kernel-checked with \texttt{propext},
+ \texttt{Classical.choice} and \texttt{Quot.sound}, and no native
+-evaluation axiom. The subsection above supplies the interpretation
+-of the Boolean comparisons as integral bounds. That interpretation,
+-the geometric construction and its transfer to the integer theorem
+-are paper proofs.
++evaluation axiom. The files are separate: \texttt{KernelBounds.lean} imports Mathlib and proves standalone real statements. The identification of its rational target, quadratic test and tangent formula with the definitions in \texttt{RC1.lean} is by inspection. The proof above interprets the Boolean comparisons as integral bounds. This interpretation, the geometry and the transfer to the integers are paper proofs.
+ 
+ The profile is byte-identical in the RC1 numerical and Lean archives.
+ Its SHA-256 digest, split across lines for readability, is
+@@ -473,7 +483,7 @@
+ \]
+ To replay the core, extract the Lean archive and run
+ \texttt{python verify.py} with Lean on the executable search path.
+-The wrapper checks the profile digest. The interval proof can be
++The wrapper checks the digest of \texttt{eta-star-profile.json} and runs \texttt{RC1.lean}. The interval proof can be
+ replayed with \texttt{lake env lean} followed by the path to
+ \texttt{KernelBounds.lean} in the Mathlib environment pinned in the
+ add-on. The RC1 numerical archive provides a second implementation
+@@ -486,11 +496,15 @@
+ \begin{proof}[Proof of Theorem~\ref{thm:main}]
+ Apply Propositions~\ref{prop:volume} and~\ref{prop:certificate} at \(\lambda=\eta_*\). For each fixed \(d\ge6\), Proposition~\ref{prop:potential} gives a measurable subset \(R\subseteq F_d\) of volume \(v\ge c_0\eta_*^{d+1}F/2\) and a potential \(0\le h\le M\). Both \(R\) and \(M\) are fixed before \(N\) varies.
+ 
+-Take \(k\) copies of \(R\), put \(n=kd\), and on \(R^k\) sum their potentials. The sum takes values in \([0,kM]\) and satisfies \eqref{eq:potential} in dimension \(n\). For any \(0<\delta<1\), partition its range into bins of width \(\delta^2/2\). Some bin has inverse image \(E_\delta\) of measure at least
++Take \(k\) copies of \(R\), put \(n=kd\), and on \(R^k\) sum their potentials. The sum takes values in \([0,kM]\) and satisfies \eqref{eq:potential} in dimension \(n\). For \(0<\delta<1\), intersect \([0,kM]\) with the half-open bins
++\([j\delta^2/2,(j+1)\delta^2/2)\), \(j\ge0\). At most
++\(\lfloor 2kM/\delta^2\rfloor+1\le(2kM+1)/\delta^2\) bins meet the range.
++Some bin has inverse image \(E_\delta\) of measure at least
+ \[
+  |E_\delta|\ \ge\ \frac{v^k\delta^2}{2kM+1}.
+ \]
+-For any torus midpoint row in that bin, the second difference of the potential is strictly less than \(\delta^2\), hence the representatives of its two endpoints have Euclidean distance less than \(\delta\).
++For any torus midpoint row in that bin, the second difference of the potential is strictly less than \(\delta^2\), hence the representatives of its two endpoints have Euclidean distance less than \(\delta\). In every coordinate \(r\) this gives
++\(\|x_r-z_r\|_{\R/\mathbb Z}\le|x_r-z_r|\le\|x-z\|_2<\delta\).
+ 
+ Choose \(\delta=N^{-1/n}/4\) and a Haar-uniform slope \(\xi\in\T^n\). For each \(1\le j<N\), the multiple \(j\xi\) is Haar-uniform. The probability that any such multiple lies in the torus box of coordinate distances at most \(\delta\) from zero is at most \(N(2\delta)^n=2^{-n}\). Fix a slope avoiding the box. For each translate \(t\), take the integers \(i\in[1,N]\) with \(t+i\xi\in E_\delta\). A nonconstant integer progression would give a torus midpoint row whose endpoint displacement is one of the excluded multiples, up to sign. Thus each such set is progression-free. Averaging over \(t\) gives
+ \[
+@@ -498,7 +512,12 @@
+  \frac{N v^{\,n/d}N^{-2/n}}{16(2kM+1)} .
+ \]
+ 
+-Put \(a_d=d^{-1}\log_2(1/v)\). At fixed \(d,R\), choose \(n\) to be a multiple of \(d\) nearest to \(\sqrt{2\log_2 N/a_d}\). The two leading terms in \(\log_2(N/r_3(N))\) are \(n a_d+2\log_2 N/n\); the prefactor contributes \(O_{d,R}(\log n)\). First let \(N\to\infty\) to obtain \(C_{4c}\le\sqrt{8a_d}\). Now
++The final level of \(F_d\) lies in \([0,3/4)\), so \(0<v\le\vol(F_d)\le3/4\).
++Thus \(a_d=d^{-1}\log_2(1/v)>0\). At fixed \(d,R\), choose \(n\) to be a multiple of \(d\) nearest to \(\sqrt{2\log_2 N/a_d}\). Taking logarithms gives
++\[
++ \log_2(N/r_3(N))\le n a_d+\frac{2\log_2 N}{n}+O_{d,R}(\log n).
++\]
++First let \(N\to\infty\) to obtain \(C_{4c}\le\sqrt{8a_d}\). Now
+ \[
+  a_d\le \frac{d+1}{d}\log_2(1/\eta_*)
+        +\frac{1}{d}\log_2\!\left(\frac{2}{c_0F}\right).
+@@ -508,7 +527,9 @@
+ 
+ \paragraph{Provenance.} The fixed-profile data and scripts accompanying this draft specify the construction. The comparison builds on Kawane's version~4 endpoint data, distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The three side-cut changes are identified in Table~\ref{tab:cuts}; the profile perturbation appears in Section~\ref{sec:certificate}. The integer transfer is due to Elsholtz and Roth.
+ 
+-\section*{Boundary checks for the construction}
++\clearpage
++\appendix
++\section{Boundary checks for the construction}
+ Two exact rows locate strict inequalities used in Section~\ref{sec:potential}. For the planar seed, the points
+ \[
+  x=(1/16,7/16),\qquad y=(1/8,0),\qquad z=(3/16,9/16)
+@@ -523,13 +544,14 @@
+ Here \(t_x+t_z=2t_y\), \(w_x+w_z=2w_y+1\),
+ \(t_x=g_a(1/32)\) and \(t_z=C(15/32)\).
+ Substitution in the chart formula gives \(\theta_x=\theta_y=m_x\).
+-The strict upper notch edge excludes \(x\). This identifies precisely where closing that edge would invalidate the separation used for a notch endpoint paired with a high endpoint.
++These three old levels occur with a common \(u=(1/10,1/10,1/10,1/10)\) in the first depth-four side construction (\(d=6\)). Indeed \((1/10,1/10)\in T_2\); for each of side cuts \(i=1,2,3\), direct substitution from Table~\ref{tab:cuts} gives
++\(\phi_i(w)<1/10<U_i(w)\) throughout \([1/10,7/50]\), which contains all three old levels. Thus the first three lifts use inherited low rows at the required coordinates. At the final lift the strict upper notch edge excludes \(x\). Closing it would admit the displayed row and lose the strict separation in the notch/high case.
+ 
+ \begin{thebibliography}{9}
+ \bibitem{Behrend} F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, \emph{Proc. Nat. Acad. Sci. U.S.A.} \textbf{32} (1946), 331--332. \href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+ \bibitem{ER} C. Elsholtz and A. Roth, A tower of reducible sets and new lower bounds for three-term progression-free sets in \(\mathbb F_p^n\) and in the integers, version 1 (2026). \href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1}.
+-\bibitem{LaVerdi} A. LaVerdi, Behrend 3-AP constant \(C\le2.5857265253\) (apex-shifted notch and depth-2 side-tower), computational release (2026). \href{https://github.com/alexanderlvdi/baku-verified-results/tree/c46e51b3626e2715a30a9e473239b3e1e921883b/17-behrend-apex-notch-25857}{Archived repository revision}.
++\bibitem{LaVerdi} A. LaVerdi, Behrend 3-AP constant \(C\le2.5857265253\) (apex-shifted notch and depth-2 side-tower), computational release (2026). \href{https://github.com/alexanderlvdi/baku-verified-results/blob/c46e51b3626e2715a30a9e473239b3e1e921883b/17-behrend-apex-notch-25857/PROOF_COMPLETE.md}{Proof, revision \texttt{c46e51b3}}.
+ \bibitem{Kawane} R. R. Kawane, Variable-slope notched towers, higher-order reducibility obstructions, and certified progression-free bounds for Erd\H{o}s Problem 142, version 4 (2026). \href{https://doi.org/10.5281/zenodo.25081227}{doi:10.5281/zenodo.25081227}.
+-\bibitem{Catalog} Optimization Problems, entry 4c, \emph{Behrend constant for three-term progression-free sets}. \href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Benchmark catalog and verification notes}.
++\bibitem{Catalog} Optimization Problems, entry 4c, \emph{Behrend constant for three-term progression-free sets}. \href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Catalog entry} (accessed 11 December 2026); \href{https://github.com/teorth/optimizationproblems/blob/fc3d53f4fa92f066b906e5ab296a169834f49e88/constants/4c.md}{archived revision \texttt{fc3d53f4}}.
+ \end{thebibliography}
+ \end{document}
